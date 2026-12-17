@@ -44,28 +44,28 @@
 </button>
 </div>
 </header><main><div class=legal><section>
-<label>Join the Network</label>
+<label>Almost done</label>
 <h1>Confirm your <em>email.</em></h1>
 <div id="step">
-<p>One click and your request goes to our team. We reply within one business day.</p>
+<p>One click and it goes to our team. We reply within one business day.</p>
 <p><button type="button" class="cta" id="go">Confirm my email</button></p>
 </div>
 <p role="status" id="msg"></p>
-<noscript><p>JavaScript is required to confirm. Please email info@cdlsystem.com or call (224) 765-8049.</p></noscript>
+<noscript><p>JavaScript is required to confirm. Please call (224) 765-8049.</p></noscript>
 </section></div>
 <script>
 (function(){
 var t=new URLSearchParams(location.search).get('t');var go=document.getElementById('go');var msg=document.getElementById('msg');var step=document.getElementById('step');
-if(!t){step.hidden=true;msg.textContent='This confirmation link is incomplete. Please open the link from your email again, or fill out the form on our homepage.';return;}
+if(!t){step.hidden=true;msg.textContent='This confirmation link is incomplete. Please open the link from your email again, or fill out the form again.';return;}
 go.addEventListener('click',function(){
 go.disabled=true;msg.textContent='Sending\u2026';
 fetch('/api/confirm',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({t:t})})
 .then(function(r){return r.json().catch(function(){return {ok:false}})})
 .then(function(j){
-if(j.ok){step.hidden=true;document.querySelector('h1').innerHTML='Thank you. <em>Your request is in.</em>';msg.textContent='We received your request and sent a confirmation to your email. Our team will reply within one business day.';history.replaceState(null,'','/confirm/');return;}
+if(j.ok){var d=j.form==='driver';step.hidden=true;document.querySelector('h1').innerHTML=d?'Thank you. <em>Your application is in.</em>':'Thank you. <em>Your request is in.</em>';msg.textContent=d?'We received your application and sent a confirmation to your email. A recruiter will call you within one business day.':'We received your request and sent a confirmation to your email. Our team will reply within one business day.';history.replaceState(null,'','/confirm/');return;}
 go.disabled=false;
-msg.textContent=j.error==='expired'?'This link has expired. Please fill out the form on our homepage again.':j.error==='invalid'?'This link is not valid. Please open the link from your email again, or fill out the form on our homepage.':'We could not send your request. Please try again, email info@cdlsystem.com or call (224) 765-8049.';
-}).catch(function(){go.disabled=false;msg.textContent='We could not send your request. Please try again, email info@cdlsystem.com or call (224) 765-8049.';});
+msg.textContent=j.error==='expired'?'This link has expired. Please fill out the form again again.':j.error==='invalid'?'This link is not valid. Please open the link from your email again, or fill out the form again.':'We could not send your request. Please try again or call (224) 765-8049.';
+}).catch(function(){go.disabled=false;msg.textContent='We could not send your request. Please try again or call (224) 765-8049.';});
 });
 })();
 </script></main><footer>

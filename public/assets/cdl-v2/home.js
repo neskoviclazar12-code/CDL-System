@@ -30,14 +30,7 @@ form.addEventListener('submit', async e => {
   }
   data.website = form.querySelector('[name=website]').value;
   const endpoint = form.dataset.endpoint;
-  if (!endpoint) {
-    const link = document.createElement('a');
-    link.href = 'mailto:info@cdlsystem.com?subject=Carrier%20network%20inquiry&body=' + encodeURIComponent(lines.join('\r\n'));
-    link.textContent = 'Open email draft';
-    statusBox.replaceChildren('One more step. Send the draft in your email app to complete your request. ', link, ' or email info@cdlsystem.com.');
-    link.focus();
-    return;
-  }
+  if (!endpoint) return;
   submit.disabled = true;
   statusBox.textContent = 'Sending…';
   try {
@@ -46,6 +39,6 @@ form.addEventListener('submit', async e => {
     form.reset();
     statusBox.textContent = 'Almost done. We sent a link to ' + data.email + '. Open it and confirm your email to send your request. Check your spam folder if you don\u2019t see it in a few minutes.';
   } catch {
-    statusBox.textContent = 'We could not confirm delivery. Please email info@cdlsystem.com or call (224) 765-8049.';
+    statusBox.textContent = 'Something went wrong and your request was not sent. Please try again, or call (224) 765-8049.';
   } finally {submit.disabled = false;}
 });

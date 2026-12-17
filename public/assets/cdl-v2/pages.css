@@ -45,3 +45,26 @@ header{margin-bottom:-72px}
 .legal table{font-size:12px;table-layout:fixed;width:100%}
 .legal :is(th,td){padding:5px}
 }
+/* Driver application form */
+.driver-form select,.driver-form textarea{width:100%;min-width:0;border:1px solid #ffffff26;border-radius:7px;background:#00011088;padding:16px 12px;font:14px M;color:#fff}
+.driver-form select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#c3bbc6 50%),linear-gradient(135deg,#c3bbc6 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+.driver-form select:invalid{color:#c3bbc6}
+.driver-form option{color:#000110;background:#fff}
+.driver-form textarea{margin-top:16px;resize:vertical;display:block}
+.driver-form textarea::placeholder{color:#c3bbc6;opacity:1}
+.driver-form .pills{border:0;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.driver-form .pills legend{font-size:13px;color:#e2dee6;margin-bottom:10px;padding:0}
+.driver-form .pills legend span{color:#9896a9}
+.driver-form .pills label{position:relative;cursor:pointer;text-transform:none;letter-spacing:0;margin:0}
+.driver-form .pills input{position:absolute;opacity:0;width:1px;height:1px}
+.driver-form .pills label span{display:inline-block;padding:9px 14px;border:1px solid #ffffff38;border-radius:999px;font-size:14px;color:#e2dee6}
+.driver-form .pills label input:checked+span{background:#CC1534;border-color:#CC1534;color:#fff}
+.driver-form .pills input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+.driver-form .consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;text-transform:none;letter-spacing:0;font-size:12.5px;line-height:1.5;color:#c3bbc6;cursor:pointer}
+.driver-form .consent input{margin-top:3px;width:16px;height:16px;flex:none;accent-color:#CC1534}
+.driver-form .consent b{color:#fff}
+.driver-form .consent a{color:#fff;text-decoration:underline}
+.driver-form select:focus-visible,.driver-form textarea:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.driver-form select{min-height:52px}
+.driver-form .pills legend span{padding:0;border:0}
+#apply .split>div:first-child{margin-bottom:28px}

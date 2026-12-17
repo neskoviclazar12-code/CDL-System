@@ -10,6 +10,25 @@ const FIELDS = [
   ['email', 'Email'],
   ['authority', 'USDOT or MC number'],
 ];
+const EXPERIENCE = ['Student or permit holder', 'New CDL-A (under 6 months)', '6 to 12 months', '1 to 2 years', '2 to 5 years', '5+ years'];
+const HOME_TIME = ['Home daily (local)', 'Home weekly', 'Regional (home most weekends)', 'OTR (out 2+ weeks)', 'Flexible'];
+const TRAILERS = ['Dry van', 'Reefer', 'Flatbed', 'Tanker', 'Other'];
+const TEAM = ['Solo', 'Team', 'Either'];
+// Driver application. [key, label, required, extra check]
+const DRIVER_FIELDS = [
+  ['first_name', 'First name', true],
+  ['last_name', 'Last name', true],
+  ['phone', 'Phone', true],
+  ['email', 'Email', true],
+  ['zip', 'ZIP code', true],
+  ['experience', 'CDL-A experience', true, EXPERIENCE],
+  ['home_time', 'Preferred home time', true, HOME_TIME],
+  ['team', 'Solo or team', true, TEAM],
+  ['trailers', 'Trailer experience', false],
+  ['notes', 'Anything else', false],
+  ['consent_contact', 'Agreed to calls and emails', true],
+  ['consent_sms', 'Agreed to text messages', true],
+];
 const TOKEN_HOURS = 48;
 
 function env(name, fallback) {
@@ -47,6 +66,30 @@ function open(token) {
   } catch {
     return { error: 'invalid' };
   }
+}
+
+const str = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max) : '');
+
+function cleanDriver(input) {
+  const out = {};
+  for (const [k, label, , options] of DRIVER_FIELDS) {
+    if (k.startsWith('consent_') || k === 'trailers') continue;
+    const v = str(input?.[k], k === 'notes' ? 1000 : 150);
+    if (!v && k !== 'notes') return { error: label };
+    if (options && !options.includes(v)) return { error: label };
+    out[k] = v;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(out.email)) return { error: 'Email' };
+  if (out.phone.replace(/\D/g, '').length < 10) return { error: 'Phone' };
+  if (!/^\d{5}(-\d{4})?$/.test(out.zip)) return { error: 'ZIP code' };
+  const tr = Array.isArray(input?.trailers) ? input.trailers : [];
+  out.trailers = TRAILERS.filter((t) => tr.includes(t)).join(', ') || 'Not given';
+  if (input?.consent_contact !== true) return { error: 'Consent' };
+  out.consent_contact = 'Yes, ' + new Date().toISOString();
+  out.consent_sms = input?.consent_sms === true ? 'Yes, ' + new Date().toISOString() : 'No';
+  if (!out.notes) out.notes = '-';
+  out.name = out.first_name;
+  return { data: out };
 }
 
 function clean(input) {
@@ -108,4 +151,4 @@ function allowed(req, res) {
   return true;
 }
 
-module.exports = { FIELDS, TOKEN_HOURS, seal, open, clean, esc, layout, button, sendMail, siteUrl, env, allowed };
+module.exports = { FIELDS, DRIVER_FIELDS, cleanDriver, TOKEN_HOURS, seal, open, clean, esc, layout, button, sendMail, siteUrl, env, allowed };
