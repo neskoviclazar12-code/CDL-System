@@ -307,6 +307,16 @@
       "source": "/drivers/",
       "destination": "/for-drivers/",
       "permanent": true
+    },
+    {
+      "source": "/recruiting-marketing",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/recruiting-marketing/",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }
