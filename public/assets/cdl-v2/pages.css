@@ -68,3 +68,4 @@ header{margin-bottom:-72px}
 .driver-form select{min-height:52px}
 .driver-form .pills legend span{padding:0;border:0}
 #apply .split>div:first-child{margin-bottom:28px}
+@media(max-width:650px){.driver-form input,.driver-form select,.driver-form textarea,#carrier-form input{font-size:16px}}
