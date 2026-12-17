@@ -1,11 +1,11 @@
 {
   "name": "CDL System",
   "short_name": "CDL System",
-  "description": "The CDL driver recruiting network: carriers, independent recruiters and recruiting agencies.",
+  "description": "CDL-A recruiting for trucking companies and drivers.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#9C1E1A",
-  "theme_color": "#9C1E1A",
+  "background_color": "#CC1534",
+  "theme_color": "#CC1534",
   "icons": [
     {
       "src": "/assets/icons/favicon-192.png",

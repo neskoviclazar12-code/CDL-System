@@ -1,6 +1,8 @@
 # Search engines and AI *answer* engines may index the public marketing pages.
 User-agent: *
 Allow: /
+Disallow: /confirm/
+Disallow: /api/
 
 # AI model-training crawlers are not allowed (advisory; see docs/DISCLOSURE-POLICY.md).
 User-agent: GPTBot

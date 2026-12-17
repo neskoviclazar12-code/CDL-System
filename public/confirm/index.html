@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirm your email | CDL System</title>
+<meta name="description" content="Confirm your email to send your request to CDL System.">
+
+<link rel="canonical" href="https://cdlsystem.com/confirm/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CDL System">
+<meta property="og:title" content="Confirm your email | CDL System">
+<meta property="og:description" content="Confirm your email to send your request to CDL System.">
+<meta property="og:url" content="https://cdlsystem.com/confirm/">
+<meta property="og:image" content="https://cdlsystem.com/assets/cdl-v2/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#CC1534">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/icons/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/favicon-180.png">
+<link rel="icon" href="/assets/cdl-v2/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/assets/cdl-v2/home.css">
+<link rel="stylesheet" href="/assets/cdl-v2/pages.css"><script defer src="/assets/cdl-v2/pages.js"></script></head><body class="privacy-policy"><header>
+<a href="/" aria-label="CDL System home"><img src="/assets/cdl-v2/logo.svg" alt="CDL System"></a>
+<nav id="nav"> <a href="/how-it-works/">How It Works</a>
+<a href="/hire-drivers/">Hire Drivers</a>
+<a href="/recruiting-marketing/">Recruiting Marketing</a>
+<a href="/about/">About</a>
+<a class="drivers" href="/for-drivers/">For Drivers</a>
+</nav>
+<div class=flex>
+<a href="/for-drivers/">For Drivers</a>
+<a href="/#join" class=cta>Join the Network</a>
+<button class=menu type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+<svg viewBox='0 0 24 24'>
+<path d='M2 7H22M2 16H22'/>
+</svg>
+</button>
+</div>
+</header><main><div class=legal><section>
+<label>Join the Network</label>
+<h1>Confirm your <em>email.</em></h1>
+<div id="step">
+<p>One click and your request goes to our team. We reply within one business day.</p>
+<p><button type="button" class="cta" id="go">Confirm my email</button></p>
+</div>
+<p role="status" id="msg"></p>
+<noscript><p>JavaScript is required to confirm. Please email info@cdlsystem.com or call (224) 765-8049.</p></noscript>
+</section></div>
+<script>
+(function(){
+var t=new URLSearchParams(location.search).get('t');var go=document.getElementById('go');var msg=document.getElementById('msg');var step=document.getElementById('step');
+if(!t){step.hidden=true;msg.textContent='This confirmation link is incomplete. Please open the link from your email again, or fill out the form on our homepage.';return;}
+go.addEventListener('click',function(){
+go.disabled=true;msg.textContent='Sending\u2026';
+fetch('/api/confirm',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({t:t})})
+.then(function(r){return r.json().catch(function(){return {ok:false}})})
+.then(function(j){
+if(j.ok){step.hidden=true;document.querySelector('h1').innerHTML='Thank you. <em>Your request is in.</em>';msg.textContent='We received your request and sent a confirmation to your email. Our team will reply within one business day.';history.replaceState(null,'','/confirm/');return;}
+go.disabled=false;
+msg.textContent=j.error==='expired'?'This link has expired. Please fill out the form on our homepage again.':j.error==='invalid'?'This link is not valid. Please open the link from your email again, or fill out the form on our homepage.':'We could not send your request. Please try again, email info@cdlsystem.com or call (224) 765-8049.';
+}).catch(function(){go.disabled=false;msg.textContent='We could not send your request. Please try again, email info@cdlsystem.com or call (224) 765-8049.';});
+});
+})();
+</script></main><footer>
+<img src="/assets/cdl-v2/logo.svg" alt="CDL System">
+<span>Are you a CDL-A driver? &nbsp; <a href="/for-drivers/">Find your fit</a>
+</span>
+<span>
+<a href="/#contact">Contact</a> &nbsp; · &nbsp; <a href="/locations/">Locations</a> &nbsp; · &nbsp; <a href="/privacy-policy/">Privacy Policy</a>
+</span>
+<small>© 2026 CDL System LLC · 16192 Coastal Highway, Lewes, DE 19958</small>
+</footer></body></html>

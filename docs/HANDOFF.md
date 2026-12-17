@@ -1,4 +1,10 @@
 # Handoff — where the last agent stopped
+
+## 2026-12-17: site V4 replaces the earlier build (owner's decision)
+- `public/` and `vercel.json` are now the owner's V3 site plus fixes (V4): dark Rich Black + crimson look, Manrope + Instrument Serif italic, carrier-only form, new /locations/ page, JSON-LD on main pages, permanent redirects, updated legal pages, new favicon. The light/halftone direction described in CLAUDE.md and design/ is superseded for now; update those docs when the owner confirms.
+- Carrier form: `api/apply.js` + `api/confirm.js` (Vercel functions). Double opt-in via Resend: confirm link (AES-GCM encrypted data in link, 48 h, no database) -> request to NOTIFY_TO + thank-you email to the carrier. Env vars (set in Vercel, Production): RESEND_API_KEY, FORM_SECRET, MAIL_FROM, NOTIFY_TO, SITE_URL. Setup notes: `docs/SETUP-V4-FORM.md`, `.env.example`.
+- Open: Terms of service say Illinois governing law; the LLC is in Delaware. Waiting on the owner.
+
 Last updated: 2026-11-17 (session `019gbVsNJd5hJYTU9eguwKzS`). Read `CLAUDE.md` first, then this file.
 
 ## Done
